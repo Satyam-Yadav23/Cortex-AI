@@ -32,19 +32,18 @@ jobs:
       - name: Build Gateway
         run: |
           docker build \
-            -f Backend/gateway/Dockerfile \
-            -t gateway-service \
-            Backend
+          -f Backend/gateway/Dockerfile \
+          -t gateway:latest Backend
 
       - name: Tag Gateway
         run: |
-          docker tag gateway-service:latest \
-            $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/gateway-service:latest
+          docker tag gateway:latest \
+            $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/gateway:latest
 
       - name: Push Gateway
         run: |
           docker push \
-            $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/gateway-service:latest
+            $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/gateway:latest
 
       # ================= AUTH =================
 
