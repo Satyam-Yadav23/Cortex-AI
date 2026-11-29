@@ -51,7 +51,7 @@ const SideBar = () => {
 
     if(collapsed) {
         return (
-            <div className='hidden lg:flex flex-col items-center w-14 h-screen bg-[#0d0f14] border-r
+            <div className='hidden lg:flex flex-col items-center w-14 h-dvh bg-[#0d0f14] border-r
             border-white/6 py-4 gap-1 shrink-0'>
                 <button type="button" aria-label="Expand sidebar" className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500
                 hover:text-slate-200 hover:bg-white/5 transition-colors duration-150 bg-transparent
@@ -119,11 +119,11 @@ const SideBar = () => {
     {mobileOpen && <div onClick={()=>setMobileOpen(false)} className="lg:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"/>}
 
     <div className={`fixed lg:static inset-y-0 left-0 z-50 w-67.5
-    h-screen shrink-0 bg-[#0d0f14] border-r border-white/6 
+    h-dvh shrink-0 bg-[#0d0f14] border-r border-white/6
     transition-transform duration-250
     ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
 
-        <div className='flex flex-col h-full'>
+        <div className='flex flex-col h-full min-h-0 pb-[env(safe-area-inset-bottom)]'>
             <div className='flex items-center gap-2.5 px-4 py-4 border-white/6'>
                 <div type="button" aria-label="Collapse sidebar" className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500
                 hover:text-slate-200 hover:bg-white/5 transition-colors duration-150 bg-transparent
@@ -173,7 +173,7 @@ const SideBar = () => {
                     </div>  
                 )}
 
-                <div className='flex-1 overflow-y-auto px-2.5 pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden'>
+                <div className='flex-1 min-h-0 overflow-y-auto px-2.5 pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden'>
                     {conversations.map((conv) => {
                         const isActive = selectedConversation?._id === conv?._id
                         return (
@@ -200,8 +200,8 @@ const SideBar = () => {
                     })}
                 </div>
 
-                <div className='mx-2.5 h-px bg-white/6'/>
-                <div className='px-3 py-3.5'>
+                <div className='mx-2.5 h-px shrink-0 bg-white/6'/>
+                <div className='shrink-0 px-3 py-3.5'>
                     {userData ? (
                         <div className='flex items-center gap-2.5 cursor-pointer rounded-xl px-3 py-2.5
                         hover:bg-white/5 transition-colors duration-150'>

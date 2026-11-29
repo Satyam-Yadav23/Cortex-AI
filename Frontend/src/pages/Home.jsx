@@ -26,7 +26,7 @@ function Home() {
     await handleLogin(token);
   }
   return (
-    <div className='h-screen flex bg-[#0d0f14] text-white overflow-hidden'>
+    <div className='h-dvh min-h-0 flex bg-[#0d0f14] text-white overflow-hidden'>
 
     <SideBar/>
     <ChatArea/>
