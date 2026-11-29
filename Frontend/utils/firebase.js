@@ -5,7 +5,9 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
-const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
+const apiKey = import.meta.env.VITE_FIREBASE_API_KEY
+  ?.trim()
+  .replace(/^["']|["']$/g, "");
 
 if (!apiKey) {
   throw new Error("VITE_FIREBASE_API_KEY must be configured when building the frontend.");
