@@ -178,8 +178,8 @@ jobs:
       - name: Build Frontend
         working-directory: Frontend
         env:
-          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
-          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY || secrets.VITE_FIREBASE_API_KEY }}
+          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL || secrets.VITE_SERVER_URL }}
         run: |
           if [ -z "$VITE_FIREBASE_API_KEY" ]; then
             echo "::error::Set the VITE_FIREBASE_API_KEY Actions variable."
