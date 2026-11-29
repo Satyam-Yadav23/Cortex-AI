@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setUserdata } from '../redux/userSlice.js';
 import SideBar from '../components/SideBar.jsx';
 import Artifact from '../components/Artifact.jsx';
-import ChatArea from '../components/chatArea.jsx';
+import ChatArea from '../components/ChatArea.jsx';
 
 function Home() {
   const { userData } = useSelector((state) => state.user)
