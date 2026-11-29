@@ -176,8 +176,19 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Build Frontend
+        working-directory: Frontend
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
         run: |
-          cd Frontend
+          if [ -z "$VITE_FIREBASE_API_KEY" ]; then
+            echo "::error::Set the VITE_FIREBASE_API_KEY Actions variable."
+            exit 1
+          fi
+          if [ -z "$VITE_SERVER_URL" ]; then
+            echo "::error::Set the VITE_SERVER_URL Actions variable."
+            exit 1
+          fi
           npm install
           npm run build
 

@@ -5,8 +5,14 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
+const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
+
+if (!apiKey) {
+  throw new Error("VITE_FIREBASE_API_KEY must be configured when building the frontend.");
+}
+
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  apiKey,
   authDomain: "cortexai-satyam.firebaseapp.com",
   projectId: "cortexai-satyam",
   storageBucket: "cortexai-satyam.firebasestorage.app",
