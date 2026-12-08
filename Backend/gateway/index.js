@@ -22,7 +22,9 @@ const allowedOrigins = (process.env.FRONTEND_URL || "")
 const app=express();
 
 app.use(cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+        callback(null, !origin || allowedOrigins.includes(origin));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
